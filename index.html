@@ -116,6 +116,32 @@ footer { background: var(--ink); color: #b9bdc4; padding: 34px 0; font-size: 14.
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-transform: uppercase; }
 
+
+/* BG TEXTURES (no plain backgrounds): wall calendar w/ circled deadline (desk), pegboard + calculator tape (services),
+   signboard red corners + pinstripe (partner), street-map lines (office). */
+.desk, .svc, .partner, .office { position: relative; overflow: hidden; }
+.desk > .wrap, .svc > .wrap, .partner > .wrap, .office > .wrap { position: relative; z-index: 1; }
+.desk { background-color: var(--navy);
+  background-image: linear-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.07) 1.5px, transparent 1.5px);
+  background-size: calc(100% / 7) 120px; }
+.calnum { position: absolute; z-index: 0; font: 800 210px/1 var(--cond); color: rgba(255,255,255,.06); pointer-events: none; }
+.calnum.ring::after { content: ""; position: absolute; inset: 6% -12% 2% -12%; border: 5px solid rgba(200,32,45,.55); border-radius: 50%; transform: rotate(-8deg); }
+.svc { background-color: var(--wall);
+  background-image: radial-gradient(circle, rgba(36,39,43,.13) 2.2px, transparent 2.8px); background-size: 28px 28px; }
+.tape { position: absolute; z-index: 0; left: 3%; top: 48%; width: 120px; padding: 14px 12px 40px; background: #fbfbf8; color: rgba(36,39,43,.4);
+  font: 500 13px/1.9 ui-monospace, Consolas, monospace; text-align: right; transform: rotate(-9deg); box-shadow: 0 10px 22px -12px rgba(0,0,0,.35);
+  -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); pointer-events: none; }
+.tape b { display: block; border-top: 1px dashed rgba(36,39,43,.4); margin-top: 4px; color: rgba(200,32,45,.6); }
+.partner { background-color: #fff;
+  background-image: repeating-linear-gradient(90deg, transparent 0 9px, rgba(29,58,122,.045) 9px 10px); }
+.partner::before, .partner::after { content: ""; position: absolute; width: 150px; height: 150px; background: var(--red); z-index: 0; opacity: .9; }
+.partner::before { left: 0; top: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.partner::after { right: 0; bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.office { background-color: var(--wall);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%2324272b' stroke-opacity='.07'%3E%3Cpath d='M0 120 C90 110 160 150 360 100' stroke-width='10'/%3E%3Cpath d='M70 0 L120 360' stroke-width='5'/%3E%3Cpath d='M0 260 L360 300' stroke-width='4'/%3E%3Cpath d='M250 0 C230 120 280 220 240 360' stroke-width='5'/%3E%3Cpath d='M120 200 L250 170' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 360px; }
+@media (max-width: 860px) { .calnum { font-size: 120px; } .tape { display: none; } .partner::before, .partner::after { width: 80px; height: 80px; } }
+
 @media (max-width: 860px) {
   .bar nav { display: none; }
   .wallsec { padding: 34px 0 50px; }
@@ -166,7 +192,7 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
   <div class="post" aria-hidden="true"></div>
 </div></section>
 
-<section class="desk" id="deadlines"><div class="wrap">
+<section class="desk" id="deadlines"><span class="calnum" style="left:2%;top:-20px" aria-hidden="true">14</span><span class="calnum ring" style="left:40%;bottom:-40px" aria-hidden="true">15</span><span class="calnum" style="right:2%;top:10px" aria-hidden="true">30</span><div class="wrap">
   <div class="head">
     <div><div class="cap">The tax desk</div><h3>Your next GRA &amp; SSNIT deadlines</h3></div>
     <p>Late filing means penalties. These dates update every day, so you always know what is due next and how long you have.</p>
@@ -175,7 +201,7 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
   <p class="note">Based on GRA and SSNIT due-date rules, for businesses with a December year end. Public holidays can move a date; we confirm exact deadlines for every client.</p>
 </div></section>
 
-<section class="svc" id="services"><div class="wrap grid">
+<section class="svc" id="services"><div class="tape" aria-hidden="true">1,250.00 +<br>4,800.00 +<br>  312.50 +<br>2,075.00 +<br>  640.00 +<br><b>9,077.50 *</b>VAT 15%<br>1,361.63</div><div class="wrap grid">
   <div>
     <div class="cap">What we do</div>
     <h3>Tick what you need</h3>
