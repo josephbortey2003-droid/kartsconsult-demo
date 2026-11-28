@@ -31,8 +31,28 @@ a { color: inherit; }
 .bar nav a { color: #c9ccd2; } .bar nav a:hover { color: #fff; }
 
 /* HERO: the signboard */
-.wallsec { padding: 64px 0 80px; background:
-  repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(0,0,0,.02) 0 1px, transparent 1px 92px), var(--wall); }
+.wallsec { position: relative; overflow: hidden; padding: 96px 0 0; isolation: isolate;
+  background: radial-gradient(ellipse 60% 55% at 50% 8%, rgba(255,246,222,.85), transparent 70%),
+    linear-gradient(180deg, rgba(0,0,0,.0) 0%, rgba(40,30,15,.10) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='184' height='92'%3E%3Cg fill='none' stroke='%23b9b3a6' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M0 1 H184 M0 47 H184'/%3E%3Cpath d='M1 1 V47 M93 1 V47 M47 47 V92 M139 47 V92'/%3E%3C/g%3E%3C/svg%3E"), #e7e2d6; }
+/* WALL v2: sign lamps, light cones, palm shadow, pavement */
+.wallsec .wrap { position: relative; z-index: 2; }
+.lamp { position: absolute; top: -70px; width: 120px; height: 60px; z-index: 3; pointer-events: none; }
+.lamp::before { content: ''; position: absolute; left: 50%; top: 0; width: 6px; height: 44px; background: linear-gradient(90deg,#3b3d42,#6b6e74,#3b3d42); transform: translateX(-50%); }
+.lamp::after { content: ''; position: absolute; left: 50%; top: 40px; width: 64px; height: 22px; transform: translateX(-50%);
+  background: linear-gradient(#2c2e33, #45484f); border-radius: 6px 6px 30px 30px; box-shadow: 0 6px 0 -2px #ffe9a8, 0 10px 18px rgba(255,220,130,.9); }
+.lamp.l1 { left: 18%; } .lamp.l2 { right: 18%; }
+.cone { position: absolute; top: -8px; width: 360px; height: 360px; z-index: 1; pointer-events: none; transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(255,236,170,.55), rgba(255,236,170,0) 70%); filter: blur(4px);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); mix-blend-mode: soft-light; }
+.cone.c1 { left: calc(18% + 60px); } .cone.c2 { left: calc(82% - 60px); }
+.frond { position: absolute; left: -60px; top: -40px; width: 520px; z-index: 0; opacity: .16; filter: blur(3px); transform-origin: 0 0; pointer-events: none; }
+.frond.r { left: auto; right: -80px; top: 40%; width: 380px; transform: scaleX(-1) rotate(-14deg); opacity: .11; }
+.pave { position: relative; z-index: 1; margin-top: 0; height: 64px;
+  background: linear-gradient(180deg, #8f8a80 0 6px, #b4afa4 6px 14px, transparent 14px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 120px),
+    linear-gradient(180deg, #cfcac0, #bdb7ab); box-shadow: inset 0 10px 14px -10px rgba(0,0,0,.35); }
+@media (max-width: 860px) { .wallsec { padding-top: 70px; } .lamp.l1 { left: 6%; } .lamp.l2 { right: 6%; } .cone.c1 { left: calc(6% + 60px); } .cone.c2 { left: calc(94% - 60px); } .frond { width: 340px; } .frond.r { display: none; } }
 .board { position: relative; max-width: 980px; margin: 0 auto; background: var(--board); padding: 54px 64px 46px; overflow: hidden;
   box-shadow: 0 2px 0 #c9c6bd, 0 30px 60px -28px rgba(20,24,30,.55); border: 1px solid #d8d5cc; transform-origin: 50% -40px; }
 .board::before, .board::after { content: ""; position: absolute; width: 190px; height: 190px; background: var(--red); }
@@ -144,7 +164,6 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
 
 @media (max-width: 860px) {
   .bar nav { display: none; }
-  .wallsec { padding: 34px 0 50px; }
   .board { padding: 40px 26px 34px; }
   .board::before, .board::after { width: 120px; height: 120px; }
   .board::before { right: -60px; top: -60px; } .board::after { left: -60px; bottom: -60px; }
@@ -166,7 +185,8 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
   <nav><a href="#deadlines">Tax deadlines</a><a href="#services">Services</a><a href="#partner">Our partner</a><a href="#office">Office</a></nav>
 </div></div>
 
-<section class="wallsec"><div class="wrap">
+<section class="wallsec"><svg class='frond' viewBox='0 0 520 360' aria-hidden='true'><g fill='#2d2a22'><path d='M0 40 C140 60 300 120 520 300 C300 150 150 90 0 70 Z'/><path d='M60 48 l30 -60 l8 6 l-26 64 Z'/><path d='M100 65 l33 -58 l8 6 l-29 62 Z'/><path d='M140 84 l36 -56 l8 6 l-32 60 Z'/><path d='M180 104 l39 -54 l8 6 l-35 58 Z'/><path d='M220 126 l42 -52 l8 6 l-38 56 Z'/><path d='M260 150 l45 -50 l8 6 l-41 54 Z'/><path d='M300 176 l48 -48 l8 6 l-44 52 Z'/><path d='M340 204 l51 -46 l8 6 l-47 50 Z'/><path d='M380 234 l54 -44 l8 6 l-50 48 Z'/><path d='M420 265 l57 -42 l8 6 l-53 46 Z'/><path d='M460 298 l60 -40 l8 6 l-56 44 Z'/><path d='M70 58 l10 70 l-9 4 l-6 -70 Z'/><path d='M110 75 l12 68 l-9 4 l-8 -68 Z'/><path d='M150 94 l14 66 l-9 4 l-10 -66 Z'/><path d='M190 114 l16 64 l-9 4 l-12 -64 Z'/><path d='M230 136 l18 62 l-9 4 l-14 -62 Z'/><path d='M270 160 l20 60 l-9 4 l-16 -60 Z'/><path d='M310 186 l22 58 l-9 4 l-18 -58 Z'/><path d='M350 214 l24 56 l-9 4 l-20 -56 Z'/><path d='M390 244 l26 54 l-9 4 l-22 -54 Z'/><path d='M430 275 l28 52 l-9 4 l-24 -52 Z'/><path d='M470 308 l30 50 l-9 4 l-26 -50 Z'/></g></svg><svg class='frond r' viewBox='0 0 520 360' aria-hidden='true'><g fill='#2d2a22'><path d='M0 40 C140 60 300 120 520 300 C300 150 150 90 0 70 Z'/><path d='M60 48 l30 -60 l8 6 l-26 64 Z'/><path d='M100 65 l33 -58 l8 6 l-29 62 Z'/><path d='M140 84 l36 -56 l8 6 l-32 60 Z'/><path d='M180 104 l39 -54 l8 6 l-35 58 Z'/><path d='M220 126 l42 -52 l8 6 l-38 56 Z'/><path d='M260 150 l45 -50 l8 6 l-41 54 Z'/><path d='M300 176 l48 -48 l8 6 l-44 52 Z'/><path d='M340 204 l51 -46 l8 6 l-47 50 Z'/><path d='M380 234 l54 -44 l8 6 l-50 48 Z'/><path d='M420 265 l57 -42 l8 6 l-53 46 Z'/><path d='M460 298 l60 -40 l8 6 l-56 44 Z'/><path d='M70 58 l10 70 l-9 4 l-6 -70 Z'/><path d='M110 75 l12 68 l-9 4 l-8 -68 Z'/><path d='M150 94 l14 66 l-9 4 l-10 -66 Z'/><path d='M190 114 l16 64 l-9 4 l-12 -64 Z'/><path d='M230 136 l18 62 l-9 4 l-14 -62 Z'/><path d='M270 160 l20 60 l-9 4 l-16 -60 Z'/><path d='M310 186 l22 58 l-9 4 l-18 -58 Z'/><path d='M350 214 l24 56 l-9 4 l-20 -56 Z'/><path d='M390 244 l26 54 l-9 4 l-22 -54 Z'/><path d='M430 275 l28 52 l-9 4 l-24 -52 Z'/><path d='M470 308 l30 50 l-9 4 l-26 -50 Z'/></g></svg><span class="cone c1" aria-hidden="true"></span><span class="cone c2" aria-hidden="true"></span><div class="wrap">
+  <span class="lamp l1" aria-hidden="true"></span><span class="lamp l2" aria-hidden="true"></span>
   <div class="board" id="board">
     <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
     <div class="board-top">
@@ -190,7 +210,7 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
     </div>
   </div>
   <div class="post" aria-hidden="true"></div>
-</div></section>
+</div><div class="pave" aria-hidden="true"></div></section>
 
 <section class="desk" id="deadlines"><span class="calnum" style="left:2%;top:-20px" aria-hidden="true">14</span><span class="calnum ring" style="left:40%;bottom:-40px" aria-hidden="true">15</span><span class="calnum" style="right:2%;top:10px" aria-hidden="true">30</span><div class="wrap">
   <div class="head">
@@ -282,6 +302,8 @@ footer b { color: #fff; font: 700 20px var(--cond); letter-spacing: .04em; text-
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     // the sign is hung: swings in from its top edge and settles
+    gsap.to('.frond', { rotate: '+=3', duration: 5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    gsap.from('.cone', { opacity: 0, duration: 1.2, delay: 1.1 });
     gsap.from("#board", { rotationX: -70, y: -40, opacity: 0, duration: 1.2, ease: "elastic.out(1, 0.55)", transformPerspective: 900 });
     gsap.from(".board h1, .board h2, .board .lines > div, .board .ctas", { y: 16, opacity: 0, duration: .5, stagger: .08, delay: .5, ease: "power2.out" });
     gsap.from(".screw", { scale: 0, rotation: -180, duration: .4, stagger: .08, delay: .35, ease: "back.out(2)" });
